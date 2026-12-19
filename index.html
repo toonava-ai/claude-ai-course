@@ -97,6 +97,20 @@
       background: transparent;
       cursor: pointer;
     }
+    #soundBtn {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      z-index: 3;
+      background: rgba(11, 15, 25, 0.84);
+      color: #4ade80;
+      border: 1px solid rgba(74, 222, 128, 0.5);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
     .price-box {
       display: flex;
       align-items: center;
@@ -175,6 +189,7 @@
           Your browser does not support the video tag. / তোমার ব্রাউজার ভিডিও প্লে সাপোর্ট করছে না।
         </video>
         <div class="video-shield" title="Video playing"></div>
+        <button type="button" id="soundBtn">🔊 Sound On</button>
       </div>
 
       <div class="price-box">
@@ -207,25 +222,40 @@
   <script>
     const wrap = document.getElementById("videoWrap");
     const vid = document.getElementById("pitchVideo");
+    const soundBtn = document.getElementById("soundBtn");
+
     wrap.addEventListener("contextmenu", (e) => e.preventDefault());
+
+    function enableSound() {
+      vid.muted = false;
+      vid.volume = 1.0;
+      vid.play().then(() => {
+        soundBtn.style.display = "none";
+      }).catch(() => {});
+    }
 
     function tryUnmutedAutoplay() {
       vid.muted = false;
       vid.volume = 1.0;
-      vid.play().catch(() => {
-        // Browser autoplay policy fallback: keep playing silently until first user gesture
+      vid.play().then(() => {
+        soundBtn.style.display = "none";
+      }).catch(() => {
         vid.muted = true;
         vid.play().catch(() => {});
+        soundBtn.style.display = "block";
       });
     }
 
     window.addEventListener("DOMContentLoaded", tryUnmutedAutoplay);
     window.addEventListener("load", tryUnmutedAutoplay);
 
+    soundBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      enableSound();
+    });
+
     const unlockSoundOnce = () => {
-      vid.muted = false;
-      vid.volume = 1.0;
-      vid.play().catch(() => {});
+      enableSound();
       document.removeEventListener("pointerdown", unlockSoundOnce);
       document.removeEventListener("keydown", unlockSoundOnce);
     };
