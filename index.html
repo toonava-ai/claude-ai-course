@@ -110,9 +110,21 @@
       font-size: 1.12rem;
       padding: 16px 20px;
       border-radius: 14px;
+      box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.7);
+      animation: ctaBlink 1.3s ease-in-out infinite;
       transition: transform 0.15s ease, background 0.15s ease;
     }
     .btn:hover { background: var(--accent-hover); transform: translateY(-1px); }
+    @keyframes ctaBlink {
+      0%, 100% {
+        opacity: 1;
+        box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.72);
+      }
+      50% {
+        opacity: 0.45;
+        box-shadow: 0 0 0 12px rgba(74, 222, 128, 0);
+      }
+    }
     ul { list-style: none; display: grid; gap: 10px; margin-top: 10px; }
     li::before { content: "✓ "; color: #4ade80; font-weight: 700; }
     .note { color: var(--muted); font-size: 0.88rem; text-align: center; margin-top: 10px; }
