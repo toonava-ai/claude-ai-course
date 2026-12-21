@@ -5,6 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="robots" content="noindex, nofollow" />
   <title>Payment Successful — Toonava AI</title>
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%2354585e'/%3E%3Cpath fill='%23bfe8f5' d='M36 11c-9 0-17 6-20 14 5-2 10-1 13 3 3 4 2 10-2 13-3 2-7 3-11 2 4 6 11 10 19 10 11 0 20-9 20-20 0-12-8-22-19-22zm-15 24c-4 0-7 3-7 7 0 5 5 10 12 11-4-3-6-7-5-11 0-4 2-6 0-7z'/%3E%3C/svg%3E"
+  />
   <style>
     :root {
       --bg: #0b1020;
@@ -41,12 +46,13 @@
       gap: 12px;
       margin-bottom: 18px;
     }
-    .brand img {
+    .brand-logo {
       width: 44px;
       height: 44px;
       border-radius: 12px;
-      object-fit: cover;
       border: 1px solid var(--border);
+      flex-shrink: 0;
+      display: block;
     }
     .badge {
       display: inline-block;
@@ -71,7 +77,6 @@
       font-size: 15px;
     }
 
-    /* উজ্জ্বল লাল রঙের দীপ দীপ করা (Glowing Blink) সতর্কতা বক্স */
     @keyframes redPulse {
       0%, 100% {
         border-color: #ff2a2a;
@@ -191,7 +196,13 @@
 <body>
   <main class="card">
     <div class="brand">
-      <img src="logo.jpg" alt="Toonava AI Logo" onerror="this.style.display='none'" />
+      <svg class="brand-logo" viewBox="0 0 64 64" role="img" aria-label="Toonava AI Logo">
+        <circle cx="32" cy="32" r="30" fill="#54585e" />
+        <path
+          fill="#bfe8f5"
+          d="M36 11c-9 0-17 6-20 14 5-2 10-1 13 3 3 4 2 10-2 13-3 2-7 3-11 2 4 6 11 10 19 10 11 0 20-9 20-20 0-12-8-22-19-22zm-15 24c-4 0-7 3-7 7 0 5 5 10 12 11-4-3-6-7-5-11 0-4 2-6 0-7z"
+        />
+      </svg>
       <div>
         <div style="font-weight:700;font-size:16px;">Toonava AI</div>
         <div style="font-size:12.5px;color:#b6c2e2;">Claude AI Video Course</div>
