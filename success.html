@@ -12,9 +12,6 @@
       --text: #f3f6ff;
       --muted: #b6c2e2;
       --accent: #22c55e;
-      --accent-2: #6366f1;
-      --warn-bg: rgba(245, 158, 11, 0.14);
-      --warn-border: rgba(245, 158, 11, 0.45);
       --border: rgba(255, 255, 255, 0.12);
     }
     * { box-sizing: border-box; }
@@ -68,11 +65,42 @@
       line-height: 1.25;
     }
     p.sub {
-      margin: 0 0 20px;
+      margin: 0 0 18px;
       color: var(--muted);
       line-height: 1.6;
       font-size: 15px;
     }
+
+    /* উজ্জ্বল লাল রঙের দীপ দীপ করা (Glowing Blink) সতর্কতা বক্স */
+    @keyframes redPulse {
+      0%, 100% {
+        border-color: #ff2a2a;
+        box-shadow: 0 0 12px rgba(255, 42, 42, 0.7), inset 0 0 10px rgba(255, 42, 42, 0.25);
+        background: rgba(255, 0, 0, 0.16);
+      }
+      50% {
+        border-color: #ff8a8a;
+        box-shadow: 0 0 26px rgba(255, 42, 42, 1), inset 0 0 14px rgba(255, 42, 42, 0.45);
+        background: rgba(255, 0, 0, 0.28);
+      }
+    }
+    .urgent-alert {
+      border: 2px solid #ff2a2a;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+      color: #ffe4e4;
+      font-size: 14.5px;
+      line-height: 1.65;
+      animation: redPulse 1.2s infinite ease-in-out;
+    }
+    .urgent-alert strong {
+      color: #ffffff;
+      font-size: 15.5px;
+      display: block;
+      margin-bottom: 4px;
+    }
+
     .link-box {
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border);
@@ -97,7 +125,7 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
     .btn {
       display: flex;
@@ -132,33 +160,27 @@
       padding: 12px 14px;
     }
     .btn-wa {
-      background: rgba(99, 102, 241, 0.2);
+      background: rgba(99, 102, 241, 0.22);
       color: #e0e7ff;
-      border: 1px solid rgba(99, 102, 241, 0.45);
+      border: 1px solid rgba(99, 102, 241, 0.5);
       font-size: 14px;
       padding: 12px 14px;
     }
-    .warn {
-      background: var(--warn-bg);
-      border: 1px solid var(--warn-border);
-      border-radius: 14px;
-      padding: 14px;
-      font-size: 13.5px;
-      line-height: 1.6;
-      color: #fde68a;
-    }
-    .warn strong { color: #fef08a; }
     .toast {
-      margin-top: 10px;
-      font-size: 13px;
+      margin-top: 6px;
+      font-size: 13.5px;
+      font-weight: 600;
       color: #86efac;
-      min-height: 18px;
+      min-height: 20px;
+      text-align: center;
     }
     .footer {
-      margin-top: 18px;
+      margin-top: 14px;
       font-size: 13px;
       color: var(--muted);
       line-height: 1.6;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
     }
     .footer a { color: #93c5fd; }
     @media (max-width: 480px) {
@@ -176,42 +198,42 @@
       </div>
     </div>
 
-    <div class="badge">Payment Successful</div>
+    <div class="badge">✅ Payment Successful</div>
     <h1>Congratulations! আপনার কোর্স আনলক হয়েছে</h1>
     <p class="sub">
       পেমেন্ট সম্পন্ন করার জন্য ধন্যবাদ। নিচের বাটন থেকে সরাসরি Google Drive কোর্স ফোল্ডারটি খুলুন।
     </p>
 
+    <div class="urgent-alert">
+      <strong>⚠️ জরুরি সতর্কতা — লিংকটি এখনই সেভ করে রাখুন!</strong>
+      এই পেজটি কেটে দিলে লিংকটি আর খুঁজে নাও পেতে পারেন। তাই দয়া করে নিচের <b>Copy Link</b> বাটনে ক্লিক করে লিংকটি কপি করে নিজের <b>Notes, Gmail বা WhatsApp</b>-এ সেভ করে রাখুন।
+    </div>
+
     <div class="link-box">
       <div class="link-label">Course Folder Link</div>
-      <div class="link-text" id="courseLink">https://drive.google.com/drive/folders/1LcR8QYHzPytF3x7SLnho4o_XGVgz8-if?usp=sharing</div>
+      <div class="link-text" id="courseLink">https://drive.google.com/drive/folders/1IcR8QYHzPytF3x7SLnho4o_XGVgz8-if?usp=sharing</div>
     </div>
 
     <div class="actions">
-      <a class="btn btn-primary" id="openFolderBtn" href="https://drive.google.com/drive/folders/1LcR8QYHzPytF3x7SLnho4o_XGVgz8-if?usp=sharing" target="_blank" rel="noopener noreferrer">
-        Open Course Folder
+      <a class="btn btn-primary" id="openFolderBtn" href="https://drive.google.com/drive/folders/1IcR8QYHzPytF3x7SLnho4o_XGVgz8-if?usp=sharing" target="_blank" rel="noopener noreferrer">
+        📂 Open Course Folder
       </a>
       <div class="row-2">
-        <button class="btn btn-secondary" type="button" id="copyBtn">Copy Link</button>
-        <a class="btn btn-wa" id="waBtn" href="#" target="_blank" rel="noopener noreferrer">Save on WhatsApp</a>
+        <button class="btn btn-secondary" type="button" id="copyBtn">📋 Copy Link</button>
+        <a class="btn btn-wa" id="waBtn" href="#" target="_blank" rel="noopener noreferrer">💬 Save on WhatsApp</a>
       </div>
       <div class="toast" id="toast"></div>
     </div>
 
-    <div class="warn">
-      <strong>পেজ কেটে দেওয়ার আগে অবশ্যই সেভ করুন:</strong><br />
-      ১. এই পেজটি ব্রাউজারে <strong>Bookmark</strong> করে রাখুন বা লিংকটি <strong>WhatsApp</strong>-এ নিজের চ্যাটে পাঠিয়ে দিন।<br />
-      ২. Drive ফোল্ডার খোলার পর <strong>Add shortcut to Drive</strong> (বা Star) করে রাখলে পরে সহজে পাবেন।
-    </div>
-
     <div class="footer">
+      টিপস: ফোল্ডারটি খোলার পর Google Drive-এ <b>Add shortcut to Drive</b> (বা Star) করে রাখলে আজীবন সহজেই পাবেন।<br />
       কোনো সমস্যা হলে Payment ID-সহ যোগাযোগ করুন:
       <a href="mailto:comedycartoon866@gmail.com">comedycartoon866@gmail.com</a>
     </div>
   </main>
 
   <script>
-    const COURSE_URL = "https://drive.google.com/drive/folders/1LcR8QYHzPytF3x7SLnho4o_XGVgz8-if?usp=sharing";
+    const COURSE_URL = "https://drive.google.com/drive/folders/1IcR8QYHzPytF3x7SLnho4o_XGVgz8-if?usp=sharing";
     const copyBtn = document.getElementById("copyBtn");
     const waBtn = document.getElementById("waBtn");
     const toast = document.getElementById("toast");
@@ -224,7 +246,7 @@
     copyBtn.addEventListener("click", async () => {
       try {
         await navigator.clipboard.writeText(COURSE_URL);
-        toast.textContent = "লিংক কপি হয়েছে!";
+        toast.textContent = "✅ লিংক কপি হয়েছে! এখন নিরাপদ জায়গায় সেভ করে রাখুন।";
       } catch {
         const ta = document.createElement("textarea");
         ta.value = COURSE_URL;
@@ -232,7 +254,7 @@
         ta.select();
         document.execCommand("copy");
         document.body.removeChild(ta);
-        toast.textContent = "লিংক কপি হয়েছে!";
+        toast.textContent = "✅ লিংক কপি হয়েছে! এখন নিরাপদ জায়গায় সেভ করে রাখুন।";
       }
     });
   </script>
